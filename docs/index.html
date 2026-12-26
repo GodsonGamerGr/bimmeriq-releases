@@ -63,6 +63,43 @@ nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .phone{border-radius:42px;background:var(--night);padding:9px;box-shadow:0 2px 0 #0003,0 26px 50px -18px #0008}
 .phone img{border-radius:34px;width:100%}
 
+/* The demo: a phone that plays back the real app. */
+.demo{display:none}.demo.ready{display:block}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,7vw,110px);align-items:center}
+.demo-text>*+*{margin-top:20px}
+.tours{display:grid;gap:10px;margin-top:32px;max-width:460px}
+.tours button{font:600 18px/1.3 Barlow,system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--soft);border:0;border-radius:16px;padding:16px 20px;min-height:56px;cursor:pointer}
+.tours button span{display:block;font-weight:400;font-size:16px;color:var(--quiet)}
+.tours button:hover{background:var(--line)}
+.tours .button,.tours .button:hover{background:var(--blue);color:#fff;text-align:center;justify-content:center}
+.look{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft)}
+.look button{font:500 16px Barlow,system-ui,sans-serif;color:var(--ink);background:none;border:0;border-radius:11px;min-height:44px;padding:0 18px;cursor:pointer}
+.look button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px #0003}
+.demo.band{padding-block:clamp(48px,6vh,80px)}
+.demo-phone{width:clamp(300px,41vh,392px);padding:10px;border-radius:50px;background:#10161e;box-shadow:0 0 0 1px light-dark(#0000,#3a4656),0 26px 60px -24px #0009}
+.player{--pbg:#f2f4f7;--pnav:#fff;position:relative;display:flex;flex-direction:column;aspect-ratio:411/891;border-radius:41px;overflow:hidden;background:var(--pbg);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.player[data-theme=dark]{--pbg:#0c1117;--pnav:#141a22}
+.p-top{padding-top:14px;flex:none}.p-nav{flex:none;background:var(--pnav);padding-bottom:6px}
+.p-scroll{flex:1;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;outline-offset:-3px}.p-scroll::-webkit-scrollbar{display:none}
+.p-page{position:relative}.p-page img{width:100%;height:auto}
+.spot{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;color:var(--blue)}
+.spot:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
+.spot i{position:absolute;width:240px;height:240px;margin:-120px;border-radius:50%;background:#7f8b9a59;animation:tap .4s ease-out forwards;pointer-events:none}
+@keyframes tap{from{transform:scale(.1)}to{transform:scale(1);opacity:0}}
+.hint .live{animation:hint 1s ease-out}@keyframes hint{0%,60%{box-shadow:inset 0 0 0 2px #1f6feb;background:#1f6feb29}}
+.p-chart{position:absolute;background-repeat:no-repeat;pointer-events:none}
+.p-columns{position:absolute;left:0;right:0;cursor:pointer;pointer-events:auto;color:var(--blue)}
+.p-note{position:absolute;left:16px;right:16px;bottom:96px;padding:12px 16px;border-radius:14px;background:#10161e;color:#fff;font-size:15px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.18s;pointer-events:none;box-shadow:0 0 0 1px #ffffff2e}
+.p-note.on{opacity:1;transform:none}
+#demo-full{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#10161e;color:#fff;overflow:hidden}
+#demo-full[open]{display:flex;flex-direction:column}
+.full-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 18px;flex:none}
+.full-head .look{background:#ffffff1f}.full-head .look button{color:#fff;min-height:40px;padding:0 14px}.full-head .look button[aria-pressed=true]{background:#fff;color:#10161e}
+.close{font:600 17px Barlow,system-ui,sans-serif;color:#fff;background:none;border:0;min-height:48px;padding:0 14px;cursor:pointer}
+.full-body{flex:1;min-height:0;display:flex;justify-content:center}
+.full-body .player{aspect-ratio:auto;height:100%;width:100%;max-width:520px;border-radius:0}.full-body .p-top{padding-top:0}.full-body .p-scroll{overscroll-behavior:contain}
+.small-only{display:none!important}
+
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-block:44px 0}
 .facts b{display:block;font:600 24px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}
 
@@ -123,6 +160,7 @@ footer p{flex:1 1 420px;max-width:none;font-size:15px;color:var(--quiet)}
 
 @media(max-width:900px){
 nav{display:none}
+.demo .wrap{grid-template-columns:minmax(0,1fr)}.demo-phone,.demo .look{display:none}.small-only{display:inline-flex!important}.tours{max-width:none}
 .strip{grid-template-columns:minmax(0,1fr)}
 .electric{border-radius:var(--r) var(--r) 8px 8px!important;min-height:0;padding-block:44px;padding-left:max(24px,5vw - 12px)}
 .petrol{border-radius:8px 8px var(--r) var(--r)!important;height:440px;padding-top:36px}
@@ -144,13 +182,13 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 .qr{display:none}
 .button{width:100%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spot i{display:none}.p-note{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="#top"><img src="site/icon.svg" alt="" width="36" height="36">BimmerIQ</a>
-<nav aria-label="Sections"><a href="#features">Features</a><a href="#trips">Trip planner</a><a href="#cars">Which BMWs</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
+<nav aria-label="Sections"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#trips">Trip planner</a><a href="#cars">Which BMWs</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
 </div></header>
 
 <main id="top">
@@ -158,7 +196,7 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <div class="electric">
 <h1>Your BMW’s battery and tank, side by side</h1>
 <p class="lead">BimmerIQ is a free Android app for BMWs in Europe, made for plug-in hybrids like the 330e. It shows your range, what charging costs, and whether you’ll need petrol on the way.</p>
-<div class="go"><a class="button" href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest/download/BimmerIQ.apk">Download for Android</a><a href="#install">What you need first</a></div>
+<div class="go"><a class="button" href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest/download/BimmerIQ.apk">Download for Android</a><a href="#demo">Try it in your browser</a></div>
 </div>
 <div class="petrol"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/car-dark.webp"><img src="site/car-light.webp" width="720" height="1559" alt="The Car page: 441 km of range, 29 km electric and 412 km petrol, with charging, warnings and locks below."></picture></div></div>
 </section>
@@ -168,6 +206,22 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <p><b>It can only read</b>BimmerIQ can’t unlock, start or change anything on your car.</p>
 <p><b>Your data stays with you</b>It goes straight from BMW to your phone, with no BimmerIQ server in between.</p>
 </div>
+
+<section class="band demo" id="demo"><div class="wrap">
+<div class="demo-text">
+<h2>Try it here, without a car</h2>
+<p class="lead">These are the app’s real pages, filled with sample data. Tap, scroll and look around, or start with one of these.</p>
+<div class="tours">
+<button type="button" class="button small-only" data-start="car">Open the demo</button>
+<button type="button" data-start="trip">Plan a trip over the Alps<span>Munich to Venice, with stops, hills and a roof box</span></button>
+<button type="button" data-start="charge" data-find="Station">See what a charge costs<span>At home or at a station</span></button>
+<button type="button" data-start="petrol">Find cheap petrol<span>Stations near the car, by price or distance</span></button>
+<button type="button" data-start="health">Check the tyres<span>One of them needs air</span></button>
+</div>
+<div class="look" role="group" aria-label="Look of the demo"><button type="button" data-theme-switch="light">Light</button><button type="button" data-theme-switch="dark">Dark</button></div>
+</div>
+<div class="demo-phone"><div class="player" role="group" aria-label="Demo of the app"><div class="p-top"></div><div class="p-scroll" tabindex="0"></div><div class="p-nav"></div><div class="p-note" role="status"></div></div></div>
+</div></section>
 
 <section class="band" id="features"><div class="wrap">
 <h2>What your car knows, in plain sight</h2>
@@ -229,7 +283,7 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <aside>
 <div class="need"><h3>What you need</h3><ul><li>A phone with Android 8 or newer</li><li>An active ConnectedDrive contract</li><li>To be the car’s main user in My BMW</li></ul></div>
 <div class="need qr"><img src="site/qr.svg" width="128" height="128" alt="QR code for this page"><p>On a computer? Scan this with your phone.</p></div>
-<div class="need"><h3>Just looking?</h3><p style="margin-top:10px">Install the app and choose <b>Look around with sample data</b>. You don’t need a car.</p></div>
+<div class="need"><h3>Just looking?</h3><p style="margin-top:10px">Try the <a href="#demo">demo on this page</a>, or install the app and choose <b>Look around with sample data</b>.</p></div>
 </aside>
 </div>
 </div></section>
@@ -259,5 +313,7 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <p>BimmerIQ is an independent app, not made or endorsed by BMW. The pictures show sample data. This page sets no cookies and loads nothing from other companies.</p>
 <a href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases">All versions</a><a href="https://github.com/GodsonGamerGr/bimmeriq-releases">GitHub</a>
 </div></footer>
+<dialog id="demo-full" aria-label="Demo of the app"><div class="full-head"><div class="look" role="group" aria-label="Look of the demo"><button type="button" data-theme-switch="light">Light</button><button type="button" data-theme-switch="dark">Dark</button></div><button type="button" class="close">Close the demo</button></div><div class="full-body"></div></dialog>
+<script src="site/demo.js" defer></script>
 </body>
 </html>
