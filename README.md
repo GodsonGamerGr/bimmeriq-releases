@@ -1,5 +1,7 @@
 # BimmerIQ
 
+**For BMWs in Europe.** US cars don't work, because BMW doesn't offer them the data service this app needs.
+
 An Android app that shows what your BMW knows about itself: range, charging, trips, tyres and service. Made for plug-in
 hybrids such as the 330e. Petrol, diesel and electric BMWs work too, with the parts that fit them.
 
@@ -12,7 +14,8 @@ hybrids such as the 330e. Petrol, diesel and electric BMWs work too, with the pa
 - **Charging:** progress, history and what each charge costs, at home or at a station
 - **Drives:** distance per day and petrol used on each trip
 - **Health:** tyre pressures, service dates and messages from the car
-- **Petrol prices:** the cheapest stations near the car (Greece only)
+- **Fuel prices:** the cheapest stations near the car in Austria, Croatia, France, Germany (with a free key), Greece, Iceland,
+  Italy, Portugal, Spain, the UK and Western Australia. Elsewhere, a button finds stations in your maps app
 - **Widgets:** twelve for the home screen, light and dark
 - **Units:** metric, UK or US
 
