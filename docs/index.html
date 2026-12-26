@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BimmerIQ for Android</title>
+<meta name="description" content="A free Android app for BMWs in Europe. See electric and petrol range side by side, what each charge costs, tyres and service, and plan trips around the petrol you have.">
+<meta property="og:title" content="BimmerIQ for Android">
+<meta property="og:description" content="Your BMW's battery and tank, side by side. Free, read-only, for BMWs in Europe.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://godsongamergr.github.io/bimmeriq-releases/">
+<meta property="og:image" content="https://godsongamergr.github.io/bimmeriq-releases/site/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f6feb">
+<link rel="canonical" href="https://godsongamergr.github.io/bimmeriq-releases/">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/barlow_semi_condensed_semibold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(site/barlow_regular.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(site/barlow_medium.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(site/barlow_semibold.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(site/barlow_semi_condensed_semibold.woff2) format("woff2")}
+/* As in the app: blue always means electric, amber always means petrol. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1117);--soft:light-dark(#f2f4f7,#141a22);--line:light-dark(#d8dee6,#2a3442);--ink:light-dark(#10161e,#edf1f6);--quiet:light-dark(#556274,#9daaba);
+--blue:#1f6feb;--amber:#d98a1f;--link:light-dark(#1f6feb,#6ea3ff);--widgets:light-dark(#c9d1dc,#39414d);--night:#10161e;--r:28px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,76px);letter-spacing:-.02em}
+h2{font-size:clamp(34px,4vw,52px)}
+h3{font-size:26px;line-height:1.15}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:var(--link)}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.lead{font-size:20px;line-height:1.5}
+.quiet{color:var(--quiet)}
+
+header .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo img{width:36px;height:36px}
+nav{display:flex;gap:26px}
+nav a,footer a{color:var(--ink);text-decoration:none;font-weight:500;padding-block:11px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* The first screen is the app's range strip, as large as the page. */
+.strip{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;padding-inline:12px}
+.strip>div{border-radius:8px;overflow:hidden}
+.electric{background:var(--blue);color:#fff;border-radius:var(--r) 8px 8px var(--r)!important;padding:clamp(36px,5.5vw,88px) clamp(24px,5vw,80px) clamp(36px,5.5vw,88px) calc(max(5vw,20px) + max(0px,(100vw - 1240px)/2) - 12px);display:flex;flex-direction:column;justify-content:center;gap:26px;min-height:min(720px,84vh)}
+.petrol{background:var(--amber);border-radius:8px var(--r) var(--r) 8px!important;display:flex;justify-content:center;align-items:flex-start;padding:clamp(36px,5vw,72px) 24px 0;position:relative}
+.petrol .phone{position:absolute;width:min(350px,78%)}
+.electric .lead{max-width:34em}
+.go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:16px;background:light-dark(#10161e,#1f6feb);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.button:hover{background:light-dark(#25303d,#1b62d1)}
+.electric .button{background:#fff;color:var(--night)}
+.electric .button:hover{background:#e3edff}
+.electric a:not(.button){color:#fff;font-weight:500;text-underline-offset:5px;padding-block:12px}
+.phone{border-radius:42px;background:var(--night);padding:9px;box-shadow:0 2px 0 #0003,0 26px 50px -18px #0008}
+.phone img{border-radius:34px;width:100%}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-block:44px 0}
+.facts b{display:block;font:600 24px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}
+
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.views article{background:var(--soft);border-radius:var(--r);padding:32px 28px 0;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.views .shot{margin-top:auto;padding-top:22px}
+.views .phone{background:light-dark(#10161e,#33404f);height:440px;overflow:hidden;border-radius:36px 36px 0 0;padding-bottom:0;box-shadow:none}
+.views .phone img{border-radius:28px 28px 0 0}
+
+.trip{background:var(--amber);color:var(--night);margin-inline:12px;border-radius:var(--r);overflow:hidden}
+.trip .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.trip .phone{width:min(340px,100%);margin-inline:auto}
+.trip svg{display:block;width:100%;height:auto;margin-block:36px 30px;overflow:visible}
+.trip svg text{font:600 19px Barlow,sans-serif;fill:var(--night)}
+.trip ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.trip li b{display:block;font-size:19px}
+.trip .small{margin-top:28px;font-size:16px}
+
+.widgets{background:var(--widgets);margin-top:clamp(56px,8vw,112px)}
+.widgets .wrap{padding-block:clamp(56px,7vw,96px) clamp(40px,5vw,72px)}
+.widgets picture{display:block;margin:36px -18px 0}
+
+table{border-collapse:collapse;width:100%;margin-top:36px}
+th,td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-top:1px solid var(--line)}
+th{font-weight:600;font-size:20px;width:36%}
+.cars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
+.cars table{margin-top:0}
+.cars p{margin-top:18px}
+
+.install{background:var(--soft)}
+.steps{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:44px}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:28px}
+ol li{counter-increment:n;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:20px}
+ol li::before{content:counter(n);font:600 26px/48px "Barlow Semi Condensed",Barlow,sans-serif;text-align:center;border-radius:14px;background:var(--blue);color:#fff;height:48px}
+ol h3{margin-bottom:6px;padding-top:9px}
+ol div>*+*{margin-top:12px}
+aside{display:grid;gap:20px;align-content:start}
+.need{background:var(--bg);border-radius:var(--r);padding:28px}
+.need ul{margin:14px 0 0;padding-left:20px}.need li+li{margin-top:8px}
+.qr{display:flex;gap:20px;align-items:center}
+.qr img{width:128px;height:128px;border-radius:10px;flex:none}
+
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:20px;padding:20px 40px 20px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:10px;top:27px;width:10px;height:10px;border:solid var(--quiet);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:32px}
+details>*:not(summary){padding-bottom:16px}
+details ul{margin:0;padding-left:20px;max-width:66ch}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
+.ask p.quiet{margin-top:16px}
+
+.last{background:var(--blue);color:#fff;margin:0 12px;border-radius:var(--r)}
+.last .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding-block:clamp(40px,5vw,72px)}
+.last .button{background:#fff;color:var(--night)}.last .button:hover{background:#e3edff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:36px 48px;align-items:center}
+footer p{flex:1 1 420px;max-width:none;font-size:15px;color:var(--quiet)}
+
+@media(max-width:900px){
+nav{display:none}
+.strip{grid-template-columns:minmax(0,1fr)}
+.electric{border-radius:var(--r) var(--r) 8px 8px!important;min-height:0;padding-block:44px;padding-left:max(24px,5vw - 12px)}
+.petrol{border-radius:8px 8px var(--r) var(--r)!important;height:440px;padding-top:36px}
+.petrol .phone{width:min(310px,80%)}
+.facts,.trip .wrap,.cars,.steps,.ask{grid-template-columns:minmax(0,1fr)}
+.facts{gap:22px}
+.views{grid-template-columns:minmax(0,1fr)}
+.views .phone{height:380px;max-width:360px;margin-inline:auto}
+}
+@media(min-width:620px) and (max-width:900px){.views article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:10px 28px}.views .shot{grid-column:2;grid-row:1/4;padding:0;margin:0}}
+@media(max-width:600px){
+body{font-size:16px}.lead{font-size:18px}
+.trip ul{grid-template-columns:minmax(0,1fr)}
+.trip svg text{font-size:30px}
+.widgets .scroll{overflow-x:auto;margin-inline:calc(-1*max(5vw,20px));scrollbar-width:none}
+.widgets picture{width:900px;margin:24px 0 0}
+.widgets img{max-width:none;width:900px}
+th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4px}
+.qr{display:none}
+.button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="site/icon.svg" alt="" width="36" height="36">BimmerIQ</a>
+<nav aria-label="Sections"><a href="#features">Features</a><a href="#trips">Trip planner</a><a href="#cars">Which BMWs</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
+</div></header>
+
+<main id="top">
+<section class="strip">
+<div class="electric">
+<h1>Your BMW’s battery and tank, side by side</h1>
+<p class="lead">BimmerIQ is a free Android app for BMWs in Europe, made for plug-in hybrids like the 330e. It shows your range, what charging costs, and whether you’ll need petrol on the way.</p>
+<div class="go"><a class="button" href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest/download/BimmerIQ.apk">Download for Android</a><a href="#install">What you need first</a></div>
+</div>
+<div class="petrol"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/car-dark.webp"><img src="site/car-light.webp" width="720" height="1559" alt="The Car page: 441 km of range, 29 km electric and 412 km petrol, with charging, warnings and locks below."></picture></div></div>
+</section>
+
+<div class="wrap facts">
+<p><b>Free, without ads</b>There’s nothing to buy. You only need the BMW account you already have.</p>
+<p><b>It can only read</b>BimmerIQ can’t unlock, start or change anything on your car.</p>
+<p><b>Your data stays with you</b>It goes straight from BMW to your phone, with no BimmerIQ server in between.</p>
+</div>
+
+<section class="band" id="features"><div class="wrap">
+<h2>What your car knows, in plain sight</h2>
+<div class="views">
+<article><h3>What a charge costs</h3><p>At home with your country’s average price or your own, or at a station. Set your home once, and the app tells the two apart.</p>
+<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/charge-dark.webp"><img loading="lazy" src="site/charge-light.webp" width="720" height="1559" alt="The Charge page: 64 percent, full at 3:16 PM, about €1.64 to charge to 100 percent at home."></picture></div></div></article>
+<article><h3>How you really drive</h3><p>Distance for each day, how much of a trip was electric, and roughly how much petrol it took.</p>
+<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/drives-dark.webp"><img loading="lazy" src="site/drives-light.webp" width="720" height="1559" alt="The Drives page: mileage, a chart of the last 14 days, and the last drive, 78 percent electric."></picture></div></div></article>
+<article><h3>What needs attention</h3><p>Tyre pressures against their targets, service dates, and the messages your car shows on its dashboard.</p>
+<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/health-dark.webp"><img loading="lazy" src="site/health-light.webp" width="720" height="1559" alt="The Health page: four tyre pressures, the rear right one low, and three upcoming services."></picture></div></div></article>
+</div>
+</div></section>
+
+<section class="trip band" id="trips"><div class="wrap">
+<div>
+<h2>Will the petrol last? Ask before you leave</h2>
+<svg viewBox="0 0 700 230" role="img" aria-label="Petrol in the tank along a trip: 53 percent at the start, one stop to fill up on the way, 50 percent on arrival.">
+<path d="M0 112H38L296 171V30L700 118V206H0z" fill="#10161e" opacity=".16"/>
+<path d="M0 112H38L296 171V30L700 118" fill="none" stroke="#10161e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M0 206H700" stroke="#10161e" stroke-width="2"/><circle cx="296" cy="30" r="10" fill="#fff" stroke="#10161e" stroke-width="5"/>
+<text x="0" y="96">53% now</text><text x="316" y="24">Fill up here</text><text x="690" y="172" text-anchor="end">50% left on arrival</text>
+</svg>
+<ul>
+<li><b>Convenient or cheap</b>Pick a stop close to your route, or one that saves money for a few extra minutes.</li>
+<li><b>Real station prices</b>Compared across borders and currencies.</li>
+<li><b>Your own consumption</b>Learned from your longer trips, once there are enough of them.</li>
+<li><b>Straight to navigation</b>Opens the route in Google Maps with the stops included.</li>
+</ul>
+<p class="small">Station prices cover Austria, Croatia, France, Germany (with a free key), Greece, Iceland, Italy, Portugal, Spain, the UK and Western Australia. Elsewhere, the app tells you by when to fill up.</p>
+</div>
+<div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/trip-dark.webp"><img loading="lazy" src="site/trip-light.webp" width="720" height="1559" alt="The trip planner: a trip to Thessaloniki with one stop needed and 50 percent petrol left on arrival."></picture></div>
+</div></section>
+
+<section class="widgets" id="widgets"><div class="wrap">
+<h2>Twelve widgets for your home screen</h2>
+<div class="scroll" tabindex="0" role="group" aria-label="Widgets"><picture><source media="(prefers-color-scheme:dark)" srcset="site/widgets-dark.webp"><img loading="lazy" src="site/widgets-light.webp" width="1600" height="854" alt="Eleven of the widgets: overview, range, energy, quick look, charging, distance, car health, tyre pressure, where I parked, battery, and doors and locks."></picture></div>
+</div></section>
+
+<section class="band" id="cars"><div class="wrap cars">
+<div><h2>Which BMWs it works with</h2><p class="quiet">The app only shows the parts that fit your car. Your BMW also has to support BMW CarData, and how much it sends depends on the model.</p></div>
+<table>
+<tr><th scope="row">Plug-in hybrids</th><td>Everything on this page.</td></tr>
+<tr><th scope="row">Electric</th><td>Range, charging and costs, drives, tyres, service and locks. No trip planner or fuel prices.</td></tr>
+<tr><th scope="row">Petrol, diesel and mild hybrids</th><td>Range, trip planner, fuel prices, drives, tyres, service and locks. No charging.</td></tr>
+<tr><th scope="row">Cars from the US</th><td>Not supported. BMW doesn’t offer them the data service this app needs.</td></tr>
+</table>
+</div></section>
+
+<section class="install band" id="install"><div class="wrap">
+<h2>Three steps, and only once</h2>
+<div class="steps">
+<ol>
+<li><div><h3>Install the app</h3><p>Download BimmerIQ on your phone and open the file. It isn’t in the Play Store, so Android asks you to allow the installation. After that, the app finds new versions by itself.</p>
+<a class="button" href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest/download/BimmerIQ.apk">Download for Android</a></div></li>
+<li><div><h3>Get your client ID from BMW</h3><p>Sign in on <a href="https://www.bmw.co.uk/en-gb/mybmw/vehicle-overview">BMW’s website</a>, choose your car and open <b>BMW CarData</b>. Press <b>Create CarData Client</b>, then switch on both <b>CarData API</b> and <b>CarData Stream</b>.</p></div></li>
+<li><div><h3>Connect</h3><p>Paste the client ID into the app and confirm the code on BMW’s own page. The app never sees your BMW password.</p></div></li>
+</ol>
+<aside>
+<div class="need"><h3>What you need</h3><ul><li>A phone with Android 8 or newer</li><li>An active ConnectedDrive contract</li><li>To be the car’s main user in My BMW</li></ul></div>
+<div class="need qr"><img src="site/qr.svg" width="128" height="128" alt="QR code for this page"><p>On a computer? Scan this with your phone.</p></div>
+<div class="need"><h3>Just looking?</h3><p style="margin-top:10px">Install the app and choose <b>Look around with sample data</b>. You don’t need a car.</p></div>
+</aside>
+</div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap ask">
+<div><h2>Questions</h2><p class="quiet">Something else? <a href="https://github.com/GodsonGamerGr/bimmeriq-releases/issues">Ask or report a problem on GitHub</a>. Everyone can read it, so leave out your VIN, your address and your client ID.</p></div>
+<div>
+<details><summary>Is this made by BMW?</summary><p>No. BimmerIQ is an independent app. It isn’t made, endorsed or supported by BMW. It uses CarData, the service BMW offers its customers for sharing their car’s data.</p></details>
+<details><summary>Can it lock the car or start pre-heating?</summary><p>No. BMW’s service only lets the app read, so keep My BMW for that.</p></details>
+<details><summary>How fresh is the data?</summary><p>While the app is open, live updates arrive as your car sends them. In the background it checks about every three hours, or every hour if you use a widget. BMW allows 50 requests a day, and the app keeps count for you.</p></details>
+<details><summary>What does the app send, and to whom?</summary><p>Your car’s data stays on your phone, apart from what’s listed here:</p>
+<ul><li><b>Fuel prices:</b> for most countries it downloads the whole list and searches it on your phone. Austria and Germany have no such list, so their services receive a position rounded to about 1&nbsp;km. Exchange rates come from the European Central Bank.</li>
+<li><b>Trips:</b> the routing service of FOSSGIS receives the start and destination, rounded to about 100&nbsp;m, and petrol stations on the way.</li>
+<li><b>Street names:</b> your phone’s own address lookup, usually Google’s, receives the car’s position and any address you type.</li>
+<li><b>Electricity prices:</b> Eurostat or Energy-Charts are asked for your country’s prices.</li>
+<li><b>Updates and counting:</b> the app gets new versions from GitHub, and checks there whether it may still be used. It also downloads a tiny file there at most once a day, so the developer can see how many people use it, but not who. You can turn that off in Settings.</li></ul></details>
+<details><summary>Will it stay free?</summary><p>It’s free today. That could change one day: the developer can end a version of the app, and it then says so when you open it. You could still delete your data.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>No, only Android.</p></details>
+<details><summary>Android warns me about the file. Why?</summary><p>Android shows this for apps from outside the Play Store. On a Samsung phone you may also have to switch off Auto Blocker while you install. Only download BimmerIQ from this page or its GitHub page.</p></details>
+</div>
+</div></section>
+
+<section class="last"><div class="wrap"><h2>Try it with your BMW, or without one</h2><a class="button" href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest/download/BimmerIQ.apk">Download for Android</a></div></section>
+</main>
+
+<footer><div class="wrap">
+<p>BimmerIQ is an independent app, not made or endorsed by BMW. The pictures show sample data. This page sets no cookies and loads nothing from other companies.</p>
+<a href="https://github.com/GodsonGamerGr/bimmeriq-releases/releases">All versions</a><a href="https://github.com/GodsonGamerGr/bimmeriq-releases">GitHub</a>
+</div></footer>
+</body>
+</html>
