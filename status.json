@@ -1,6 +1,6 @@
 {
-  "stopped": false,
+  "stopped": true,
   "workingFrom": "",
-  "message": "",
+  "message": "BimmerIQ is paused for a short test. Please try again later. Your data is safe.",
   "link": ""
 }
