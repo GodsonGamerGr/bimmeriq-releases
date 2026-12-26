@@ -1,6 +1,38 @@
 # BimmerIQ
 
-The app, ready to install: [download the latest version](https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest). Not affiliated with BMW.
+An Android app that shows what your BMW knows about itself: range, charging, trips, tyres and service. Made for plug-in
+hybrids such as the 330e. Petrol, diesel and electric BMWs work too, with the parts that fit them.
+
+**[Download the latest version](https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest)**
+
+## What it does
+
+- **Range:** electric and petrol side by side, with doors, windows, locks and warnings
+- **Trip planner:** how much petrol is left when you arrive, and where to fill up on the way
+- **Charging:** progress, history and what each charge costs, at home or at a station
+- **Drives:** distance per day and petrol used on each trip
+- **Health:** tyre pressures, service dates and messages from the car
+- **Petrol prices:** the cheapest stations near the car (Greece only)
+- **Widgets:** twelve for the home screen, light and dark
+- **Units:** metric, UK or US
+
+The app can only read. It can't lock, start or change anything on the car.
+
+## What you need
+
+- A phone with Android 8 or newer
+- A BMW that supports BMW CarData, with an active ConnectedDrive contract
+- To be the car's main user in My BMW
+- Your own free CarData client ID from BMW's website; the app explains how to get it
+
+No car at hand? Choose **Look around with sample data** on the first page.
+
+## Install
+
+1. Open the [latest version](https://github.com/GodsonGamerGr/bimmeriq-releases/releases/latest) on your phone and download **BimmerIQ.apk**.
+2. Open the file and allow the installation if Android asks.
+
+After that, the app finds new versions by itself.
 
 ## Screenshots
 
@@ -22,3 +54,7 @@ All with the sample data built into the app.
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/widgets-dark.png">
   <img src="docs/screenshots/widgets.png" alt="Home screen widgets">
 </picture>
+
+---
+
+BimmerIQ is an independent app. It isn't made, endorsed or supported by BMW.
