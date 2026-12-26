@@ -34,6 +34,8 @@ No car at hand? Choose **Look around with sample data** on the first page.
 
 After that, the app finds new versions by itself.
 
+The app is free today. From version 1.15 on, it checks `status.json` on this page, with which its developer can end a version.
+
 ## Screenshots
 
 All with the sample data built into the app.
