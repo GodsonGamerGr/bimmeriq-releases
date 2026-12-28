@@ -1,13 +1,5 @@
 // Plays back pages of the real app, recorded with sample data. See tools/demo.py in the app's repository.
 (() => {
-  // The Greek page lies one folder deeper.
-  const root = new URL('..', document.currentScript.src).href;
-  const greek = {
-    'In the app, this opens your maps app.': 'Στην εφαρμογή, αυτό ανοίγει τους χάρτες σου.',
-    'In the app, this opens a website.': 'Στην εφαρμογή, αυτό ανοίγει μια ιστοσελίδα.',
-    'This works in the app, but not in the demo.': 'Αυτό δουλεύει στην εφαρμογή, αλλά όχι στη δοκιμή.',
-    'The demo could not be loaded. Check your internet connection.': 'Η δοκιμή δεν φόρτωσε. Έλεγξε τη σύνδεσή σου στο internet.',
-  };
   const section = document.getElementById('demo');
   const home = section.querySelector('.demo-phone');
   const player = home.querySelector('.player');
@@ -17,9 +9,9 @@
   const [top, scroll, nav, note] = ['.p-top', '.p-scroll', '.p-nav', '.p-note'].map(s => player.querySelector(s));
   let data, loading, now, theme = night.matches ? 'dark' : 'light', used = false, noteTimer;
   const back = [], places = {};
-  const url = key => `${root}demo/${key}.webp`;
+  const url = key => `demo/${key}.webp`;
 
-  const load = () => loading ||= fetch(root + 'demo/demo.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { data = d; });
+  const load = () => loading ||= fetch('demo/demo.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { data = d; });
 
   function picture([key, w, h], alt = '') {
     const box = document.createElement('div');
@@ -114,7 +106,7 @@
   }
 
   function tell(text) {
-    note.textContent = document.documentElement.lang === 'el' && greek[text] || text; note.classList.add('on');
+    note.textContent = text; note.classList.add('on');
     clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove('on'), 2600);
   }
 
