@@ -215,6 +215,7 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <button type="button" class="button small-only" data-start="car">Open the demo</button>
 <button type="button" data-start="trip">Plan a trip over the Alps<span>Munich to Venice, with stops, hills and a roof box</span></button>
 <button type="button" data-start="charge" data-find="Station">See what a charge costs<span>At home or at a station</span></button>
+<button type="button" data-start="costs">Add up a month<span>Petrol and charging together, for half a year</span></button>
 <button type="button" data-start="petrol">Find cheap petrol<span>Stations near the car, by price or distance</span></button>
 <button type="button" data-start="health">Check the tyres<span>One of them needs air</span></button>
 </div>
@@ -228,10 +229,10 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <div class="views">
 <article><h3>What a charge costs</h3><p>At home with your country’s average price or your own, or at a station. Set your home once, and the app tells the two apart.</p>
 <div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/charge-dark.webp"><img loading="lazy" src="site/charge-light.webp" width="720" height="1559" alt="The Charge page: 64 percent, full at 3:16 PM, about €1.64 to charge to 100 percent at home."></picture></div></div></article>
-<article><h3>How you really drive</h3><p>Distance for each day, how much of a trip was electric, and roughly how much petrol it took.</p>
-<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/drives-dark.webp"><img loading="lazy" src="site/drives-light.webp" width="720" height="1559" alt="The Drives page: mileage, a chart of the last 14 days, and the last drive, 78 percent electric."></picture></div></div></article>
-<article><h3>What needs attention</h3><p>Tyre pressures against their targets, service dates, and the messages your car shows on its dashboard.</p>
-<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/health-dark.webp"><img loading="lazy" src="site/health-light.webp" width="720" height="1559" alt="The Health page: four tyre pressures, the rear right one low, and three upcoming services."></picture></div></div></article>
+<article><h3>What a month really costs</h3><p>Petrol and charging together, the cost per 100 km, and what plugging in saved you. Add your receipts to make it exact.</p>
+<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/costs-dark.webp"><img loading="lazy" src="site/costs-light.webp" width="720" height="1559" alt="The Running costs page: 73.18 euros so far this month, a chart of six months, and 17.33 euros saved by plugging in."></picture></div></div></article>
+<article><h3>What needs attention</h3><p>Tyres, service dates, battery health and warnings. If you like, you get a notification when a tyre is low or the car was left unlocked.</p>
+<div class="shot"><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="site/health-dark.webp"><img loading="lazy" src="site/health-light.webp" width="720" height="1559" alt="The Health page: four tyre pressures, the rear right one low, three upcoming services and the battery’s health."></picture></div></div></article>
 </div>
 </div></section>
 
@@ -249,6 +250,7 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <li><b>Convenient or cheap</b>Pick a stop close to your route, or one that saves money for a few extra minutes.</li>
 <li><b>Real station prices</b>Compared across borders and currencies.</li>
 <li><b>Based on the real road</b>Climbs, towns, motorways and a full car all use more, so the app counts them in.</li>
+<li><b>Your way to work</b>Save it once, and a reminder in the morning says whether the battery covers it.</li>
 <li><b>Straight to navigation</b>Opens the route in Google Maps with the stops included.</li>
 </ul>
 <p class="small">Station prices cover Austria, Croatia, France, Germany (with a free key), Greece, Iceland, Italy, Portugal, Spain, the UK and Western Australia. Elsewhere, the app tells you by when to fill up.</p>
@@ -265,8 +267,8 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <div><h2>Which BMWs it works with</h2><p class="quiet">The app only shows the parts that fit your car. Your BMW also has to support BMW CarData, and how much it sends depends on the model.</p></div>
 <table>
 <tr><th scope="row">Plug-in hybrids</th><td>Everything on this page.</td></tr>
-<tr><th scope="row">Electric</th><td>Range, charging and costs, drives, tyres, service and locks. No trip planner or fuel prices.</td></tr>
-<tr><th scope="row">Petrol, diesel and mild hybrids</th><td>Range, trip planner, fuel prices, drives, tyres, service and locks. No charging.</td></tr>
+<tr><th scope="row">Electric</th><td>Range, charging, running costs, alerts, drives, tyres, service and locks. No trip planner or fuel prices.</td></tr>
+<tr><th scope="row">Petrol, diesel and mild hybrids</th><td>Range, trip planner, fuel prices, running costs, alerts, drives, tyres, service and locks. No charging.</td></tr>
 <tr><th scope="row">Cars from the US</th><td>Not supported. BMW doesn’t offer them the data service this app needs.</td></tr>
 </table>
 </div></section>
@@ -293,7 +295,7 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <div>
 <details><summary>Is this made by BMW?</summary><p>No. BimmerIQ is an independent app. It isn’t made, endorsed or supported by BMW. It uses CarData, the service BMW offers its customers for sharing their car’s data.</p></details>
 <details><summary>Can it lock the car or start pre-heating?</summary><p>No. BMW’s service only lets the app read, so keep My BMW for that.</p></details>
-<details><summary>How fresh is the data?</summary><p>While the app is open, live updates arrive as your car sends them. In the background it checks about every three hours, or every hour if you use a widget. BMW allows 50 requests a day, and the app keeps count for you.</p></details>
+<details><summary>How fresh is the data?</summary><p>While the app is open, live updates arrive as your car sends them. In the background it checks about every three hours, or every hour if you use a widget or alerts. Android may delay that, so an alert can come late. BMW allows 50 requests a day, and the app keeps count for you.</p></details>
 <details><summary>What does the app send, and to whom?</summary><p>Your car’s data stays on your phone, apart from what’s listed here:</p>
 <ul><li><b>Fuel prices:</b> for most countries it downloads the whole list and searches it on your phone. Austria and Germany have no such list, so their services receive a position rounded to about 1&nbsp;km. Exchange rates come from the European Central Bank.</li>
 <li><b>Trips:</b> the routing service of FOSSGIS receives the start and destination, rounded to about 100&nbsp;m, and petrol stations on the way. Hills come from a public height map hosted by Amazon, which sees which large map squares the route crosses.</li>

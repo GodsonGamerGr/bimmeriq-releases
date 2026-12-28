@@ -13,7 +13,10 @@ hybrids such as the 330e. Petrol, diesel and electric BMWs work too, with the pa
 - **Trip planner:** how much petrol is left when you arrive, and where to fill up on the way
 - **Charging:** progress, history and what each charge costs, at home or at a station
 - **Drives:** distance per day and petrol used on each trip
-- **Health:** tyre pressures, service dates and messages from the car
+- **Running costs:** petrol and charging together per month, and what plugging in saved you
+- **Regular trips:** whether the battery covers your way to work, with a reminder in the morning
+- **Alerts:** a notification when the car is left unlocked, a tyre is low, charging ends or a service comes up
+- **Health:** tyre pressures, service dates, battery health and messages from the car
 - **Fuel prices:** the cheapest stations near the car in Austria, Croatia, France, Germany (with a free key), Greece, Iceland,
   Italy, Portugal, Spain, the UK and Western Australia. Elsewhere, a button finds stations in your maps app
 - **Widgets:** twelve for the home screen, light and dark
@@ -51,9 +54,9 @@ All with the sample data built into the app.
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/drives.png" alt="Drives page" width="250"> | <img src="docs/screenshots/health.png" alt="Health page" width="250"> | <img src="docs/screenshots/petrol.png" alt="Petrol prices page" width="250"> |
 
-| Car, dark | Trip planner, dark |
-|:---:|:---:|
-| <img src="docs/screenshots/car-dark.png" alt="Car page in dark mode" width="250"> | <img src="docs/screenshots/trip-dark.png" alt="Trip planner page in dark mode" width="250"> |
+| Running costs | Car, dark | Trip planner, dark |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/costs.png" alt="Running costs page" width="250"> | <img src="docs/screenshots/car-dark.png" alt="Car page in dark mode" width="250"> | <img src="docs/screenshots/trip-dark.png" alt="Trip planner page in dark mode" width="250"> |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/widgets-dark.png">
