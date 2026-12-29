@@ -20,6 +20,7 @@ hybrids such as the 330e. Petrol, diesel and electric BMWs work too, with the pa
 - **Fuel prices:** the cheapest stations near the car in Austria, Croatia, France, Germany (with a free key), Greece, Iceland,
   Italy, Portugal, Spain, the UK and Western Australia. Elsewhere, a button finds stations in your maps app
 - **Widgets:** twelve for the home screen, light and dark
+- **Colour themes:** six, for the app and its widgets
 - **Units:** metric, UK or US
 
 The app can only read. It can't lock, start or change anything on the car.
@@ -62,6 +63,8 @@ All with the sample data built into the app.
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/widgets-dark.png">
   <img src="docs/screenshots/widgets.png" alt="Home screen widgets">
 </picture>
+
+<img src="docs/screenshots/themes.png" alt="The Car page in the six colour themes: Motorsport, Dakar yellow, Carbon black, Daytona violet, Isle of Man green and Standard">
 
 ---
 

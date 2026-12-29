@@ -122,6 +122,7 @@ nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .widgets{background:var(--widgets);margin-top:clamp(56px,8vw,112px)}
 .widgets .wrap{padding-block:clamp(56px,7vw,96px) clamp(40px,5vw,72px)}
 .widgets picture{display:block;margin:36px -18px 0}
+.widgets .themes{margin-top:clamp(48px,7vw,88px)}.widgets p{margin-top:16px}.widgets .themes~.scroll picture{margin-inline:0}
 
 table{border-collapse:collapse;width:100%;margin-top:36px}
 th,td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-top:1px solid var(--line)}
@@ -179,6 +180,7 @@ body{font-size:16px}.lead{font-size:18px}
 .widgets .scroll{overflow-x:auto;margin-inline:calc(-1*max(5vw,20px));scrollbar-width:none}
 .widgets picture{width:900px;margin:24px 0 0}
 .widgets img{max-width:none;width:900px}
+.widgets .themes~.scroll{padding-inline:max(5vw,20px)}
 th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4px}
 .qr{display:none}
 .button{width:100%}
@@ -262,6 +264,9 @@ th,td{display:block;width:auto}td{border:0;padding:0 0 18px}th{padding-bottom:4p
 <section class="widgets" id="widgets"><div class="wrap">
 <h2>Twelve widgets for your home screen</h2>
 <div class="scroll" tabindex="0" role="group" aria-label="Widgets"><picture><source media="(prefers-color-scheme:dark)" srcset="site/widgets-dark.webp"><img loading="lazy" src="site/widgets-light.webp" width="1600" height="854" alt="Eleven of the widgets: overview, range, energy, quick look, charging, distance, car health, tyre pressure, where I parked, battery, and doors and locks."></picture></div>
+<h2 class="themes" id="themes">Six colour themes, for the app and the widgets</h2>
+<p>Motorsport, Carbon black, Isle of Man green, Daytona violet, Dakar yellow, or the standard blue and amber. Each one comes in light and dark.</p>
+<div class="scroll" tabindex="0" role="group" aria-label="Colour themes"><picture><img loading="lazy" src="site/themes.webp" width="2000" height="667" alt="The Car page in all six themes: Motorsport, Dakar yellow, Carbon black, Daytona violet, Isle of Man green and Standard."></picture></div>
 </div></section>
 
 <section class="band" id="cars"><div class="wrap cars">
